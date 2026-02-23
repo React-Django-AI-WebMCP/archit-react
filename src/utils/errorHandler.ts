@@ -19,6 +19,24 @@ const getMessage = (err: unknown): string => {
 export function handleApiError(error: unknown): string {
   if (!error) return getMessage(error);
 
+  // baseApi (axios base query) returns { status?, data? } when the request fails
+  if (error && typeof error === 'object' && ('status' in error || 'data' in error)) {
+    const e = error as { status?: number; data?: unknown };
+    if (e.status === 404)
+      return 'Calendar API not available. The backend may not be running or the endpoint is not implemented yet.';
+    if (typeof e.status === 'number') return `Request failed (${e.status})`;
+    if (typeof e.data === 'string' && e.data) return e.data;
+    if (
+      e.data &&
+      typeof e.data === 'object' &&
+      'message' in e.data &&
+      typeof (e.data as { message: unknown }).message === 'string'
+    ) {
+      return (e.data as { message: string }).message;
+    }
+    if (e.status === undefined) return 'Network error. Check your connection and try again.';
+  }
+
   const axiosErr = error as AxiosError<{
     message?: string;
     errors?: Record<string, string[]>;

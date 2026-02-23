@@ -25,6 +25,13 @@ export default {
         elevation400: '0 10px 15px -3px rgb(0 0 0 / 0.1)',
         elevation500: '0 20px 25px -5px rgb(0 0 0 / 0.1)',
       },
+      fontSize: {
+        t1_heading1: ['2rem', { lineHeight: '2.5rem' }],
+        t2_heading2: ['1.5rem', { lineHeight: '2rem' }],
+        t10_body_2: ['0.875rem', { lineHeight: '1.25rem' }],
+        t14_caption: ['0.75rem', { lineHeight: '1rem' }],
+        t16_label: ['0.875rem', { lineHeight: '1.25rem' }],
+      },
     },
   },
   plugins: [],
