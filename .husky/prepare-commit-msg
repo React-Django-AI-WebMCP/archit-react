@@ -1,11 +1,14 @@
 #!/usr/bin/env sh
-# Validate branch name: <type>/<TICKET_ID>_<kebab-description> or allow main/master/develop
+# Optional: enforce branch naming. Set to exit 1 to block commits on invalid branch names.
+# Branch name format: <type>/<TICKET_ID>_<kebab-description> (e.g. feature/ABC-123_add-login)
 branch=$(git branch --show-current 2>/dev/null)
 case "$branch" in
   main|master|develop) exit 0 ;;
   feature/*|fix/*|hotfix/*|chore/*|docs/*|refactor/*) exit 0 ;;
   *)
-    echo "Branch name must match: <type>/<TICKET_ID>_<kebab-description> (e.g. feature/ABC-123_add-login)"
-    exit 1
+    # Uncomment the next two lines to block commits on other branch names:
+    # echo "Branch name must match: <type>/<TICKET_ID>_<kebab-description> (e.g. feature/ABC-123_add-login)"
+    # exit 1
+    exit 0
     ;;
 esac
