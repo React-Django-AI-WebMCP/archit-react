@@ -1,5 +1,9 @@
 import { baseApi } from '@/store/api/baseApi';
-import type { CalendarDataResponse } from '@/types/calendar';
+import type {
+  CalendarDataResponse,
+  CreateTimeEntryPayload,
+  TimeEntryForGrid,
+} from '@/types/calendar';
 
 type CalendarQueryParams = {
   startDate: string; // YYYY-MM-DD
@@ -40,7 +44,15 @@ export const calendarApi = baseApi.injectEndpoints({
       },
       providesTags: ['Calendar'],
     }),
+    createTimeEntry: builder.mutation<TimeEntryForGrid, CreateTimeEntryPayload>({
+      query: (body) => ({
+        url: '/calendar/entries',
+        method: 'POST',
+        data: body,
+      }),
+      invalidatesTags: ['Calendar'],
+    }),
   }),
 });
 
-export const { useGetCalendarDataQuery } = calendarApi;
+export const { useGetCalendarDataQuery, useCreateTimeEntryMutation } = calendarApi;
